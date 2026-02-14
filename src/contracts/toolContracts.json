@@ -1,0 +1,2829 @@
+{
+  "app": {
+    "name": "WayToys",
+    "version": "1.0.0",
+    "platform": ["linux", "windows"],
+    "capabilities": {
+      "backgroundService": true,
+      "adminElevation": true,
+      "globalHotkeys": true,
+      "trayIntegration": true,
+      "ipcSupport": true,
+      "pluginArchitecture": true
+    },
+    "ipc": {
+      "protocol": "json-rpc",
+      "transport": ["unix-socket", "named-pipe"],
+      "endpoints": {
+        "getAppState": "/app/state",
+        "getToolState": "/tools/{toolId}",
+        "updateSettings": "/tools/{toolId}/settings",
+        "updateShortcut": "/shortcuts/{toolId}/{action}",
+        "triggerAction": "/tools/{toolId}/trigger"
+      }
+    }
+  },
+  "appearance": {
+    "schemaVersion": "1.0",
+    "fields": {
+      "preset": {
+        "type": "enum",
+        "default": "gnome",
+        "allowed": ["gnome", "kde", "mint", "custom"],
+        "ui": { "control": "dropdown", "group": "General", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Base theme preset to apply"
+      },
+      "mode": {
+        "type": "enum",
+        "default": "dark",
+        "allowed": ["dark", "light", "system"],
+        "ui": { "control": "segmented", "group": "General", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Color mode for the application"
+      },
+      "colorTemperature": {
+        "type": "enum",
+        "default": "neutral",
+        "allowed": ["warm", "neutral", "cool"],
+        "ui": { "control": "segmented", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Overall color warmth of the UI"
+      },
+      "surface": {
+        "type": "enum",
+        "default": "glass",
+        "allowed": ["glass", "flat"],
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Surface material style"
+      },
+      "accent": {
+        "type": "string",
+        "default": "#3daee9",
+        "format": "hex-color",
+        "ui": { "control": "color-picker", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Primary accent color"
+      },
+      "primaryBackground": {
+        "type": "string",
+        "default": "#1b1e20",
+        "format": "hex-color",
+        "ui": { "control": "color-picker", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Main application background color"
+      },
+      "cardBackground": {
+        "type": "string",
+        "default": "#232629",
+        "format": "hex-color",
+        "ui": { "control": "color-picker", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Background color for cards and panels"
+      },
+      "accentUsage": {
+        "type": "enum",
+        "default": "full",
+        "allowed": ["buttons", "buttons-highlights", "full"],
+        "ui": { "control": "dropdown", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Where to apply accent color"
+      },
+      "followSystemAccent": {
+        "type": "boolean",
+        "default": false,
+        "ui": { "control": "toggle", "group": "Colors", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Use system accent color when available"
+      },
+      "radius": {
+        "type": "enum",
+        "default": "rounded",
+        "allowed": ["sharp", "rounded", "pill", "custom"],
+        "ui": { "control": "segmented", "group": "Layout", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Corner radius style"
+      },
+      "customRadius": {
+        "type": "number",
+        "default": 8,
+        "range": { "min": 0, "max": 24, "step": 1 },
+        "ui": { "control": "slider", "group": "Layout", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Custom corner radius in pixels"
+      },
+      "spacing": {
+        "type": "enum",
+        "default": "comfortable",
+        "allowed": ["compact", "comfortable", "spacious"],
+        "ui": { "control": "segmented", "group": "Layout", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Overall spacing density"
+      },
+      "paddingScale": {
+        "type": "enum",
+        "default": "normal",
+        "allowed": ["tight", "normal", "relaxed"],
+        "ui": { "control": "segmented", "group": "Layout", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Internal padding scale"
+      },
+      "elementHeight": {
+        "type": "enum",
+        "default": "default",
+        "allowed": ["small", "default", "tall"],
+        "ui": { "control": "segmented", "group": "Layout", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Height of interactive elements"
+      },
+      "enableShadows": {
+        "type": "boolean",
+        "default": true,
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Enable drop shadows on elements"
+      },
+      "enableGlow": {
+        "type": "boolean",
+        "default": false,
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Enable glow effects on accent elements"
+      },
+      "enableBorders": {
+        "type": "boolean",
+        "default": true,
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Show borders on elements"
+      },
+      "borderThickness": {
+        "type": "number",
+        "default": 1,
+        "range": { "min": 0, "max": 3, "step": 1 },
+        "ui": { "control": "slider", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Border width in pixels"
+      },
+      "borderOpacity": {
+        "type": "number",
+        "default": 60,
+        "range": { "min": 0, "max": 100, "step": 5 },
+        "ui": { "control": "slider", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Border opacity percentage"
+      },
+      "font": {
+        "type": "string",
+        "default": "Noto Sans",
+        "ui": { "control": "dropdown", "group": "Typography", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Primary UI font family"
+      },
+      "fontSize": {
+        "type": "enum",
+        "default": "default",
+        "allowed": ["small", "default", "large"],
+        "ui": { "control": "segmented", "group": "Typography", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Base font size scale"
+      },
+      "fontWeight": {
+        "type": "enum",
+        "default": "regular",
+        "allowed": ["light", "regular", "medium", "bold"],
+        "ui": { "control": "dropdown", "group": "Typography", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Default font weight"
+      },
+      "monoFont": {
+        "type": "string",
+        "default": "Hack",
+        "ui": { "control": "dropdown", "group": "Typography", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Monospace font for code elements"
+      },
+      "enableAnimations": {
+        "type": "boolean",
+        "default": true,
+        "ui": { "control": "toggle", "group": "Motion", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Enable UI animations"
+      },
+      "animationSpeed": {
+        "type": "enum",
+        "default": "normal",
+        "allowed": ["instant", "fast", "normal"],
+        "ui": { "control": "segmented", "group": "Motion", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Animation duration multiplier"
+      },
+      "reduceMotion": {
+        "type": "boolean",
+        "default": false,
+        "ui": { "control": "toggle", "group": "Motion", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Reduce motion for accessibility"
+      },
+      "enableTransparency": {
+        "type": "boolean",
+        "default": true,
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Enable transparent backgrounds"
+      },
+      "blurStrength": {
+        "type": "number",
+        "default": 8,
+        "range": { "min": 0, "max": 24, "step": 2 },
+        "ui": { "control": "slider", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Background blur radius"
+      },
+      "opacity": {
+        "type": "number",
+        "default": 90,
+        "range": { "min": 50, "max": 100, "step": 5 },
+        "ui": { "control": "slider", "group": "Effects", "livePreview": true },
+        "effects": { "runtime": true, "requiresRestart": false },
+        "description": "Window opacity percentage"
+      },
+      "respectCompositor": {
+        "type": "boolean",
+        "default": true,
+        "ui": { "control": "toggle", "group": "Effects", "livePreview": false },
+        "effects": { "runtime": false, "requiresRestart": true },
+        "description": "Respect compositor limitations for transparency and blur",
+        "warnings": ["May require restart to take effect", "Disabling may cause visual glitches on Wayland"]
+      }
+    }
+  },
+  "keybindingSystem": {
+    "global": true,
+    "conflictDetection": true,
+    "chordSupport": true,
+    "listenerModel": "event-based",
+    "exportFormat": "json",
+    "modifiers": ["Ctrl", "Alt", "Shift", "Super"],
+    "bindingSchema": {
+      "id": "string (unique identifier)",
+      "toolId": "string (tool this shortcut belongs to)",
+      "action": "string (human-readable action name)",
+      "keys": "string[] (array of key names)",
+      "default": "string (default key combination)",
+      "current": "string (current key combination)",
+      "scope": ["global", "focused", "tool-only"],
+      "context": "string (optional context like 'In Explorer')",
+      "requiresAdmin": "boolean",
+      "enabled": "boolean",
+      "hasConflict": "boolean"
+    },
+    "events": [
+      "onShortcutPressed",
+      "onShortcutChanged",
+      "onConflictDetected",
+      "onShortcutReset"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "advanced-paste",
+      "name": "Advanced Paste",
+      "category": "Productivity",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Paste clipboard content in multiple formats with AI-powered transformations",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/advanced-paste",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "defaultFormat": {
+          "type": "enum",
+          "default": "plain",
+          "allowed": ["plain", "json", "markdown", "original"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Format used when quick-pasting without opening the menu"
+        },
+        "showPreview": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Display a preview of transformed content before pasting"
+        },
+        "enableAI": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Allow AI-powered content transformations",
+          "warnings": ["Sends clipboard content to external AI service"]
+        },
+        "aiProvider": {
+          "type": "enum",
+          "default": "openai",
+          "allowed": ["openai", "local", "azure"],
+          "ui": { "control": "dropdown", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Select which AI service to use for transformations"
+        },
+        "historySize": {
+          "type": "number",
+          "default": 25,
+          "range": { "min": 5, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Number of clipboard entries to remember"
+        },
+        "showInTray": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Add quick access icon to system tray"
+        },
+        "pasteDelay": {
+          "type": "number",
+          "default": 50,
+          "range": { "min": 0, "max": 500, "step": 10 },
+          "ui": { "control": "slider", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Delay before pasting after selection (ms)",
+          "warnings": ["Setting to 0 may cause issues with slow applications"]
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "advanced-paste-open",
+          "action": "Open Advanced Paste menu",
+          "default": "Super+Shift+V",
+          "current": "Super+Shift+V",
+          "keys": ["Super", "Shift", "V"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "advanced-paste-plain",
+          "action": "Paste as plain text directly",
+          "default": "Ctrl+Alt+V",
+          "current": "Ctrl+Alt+V",
+          "keys": ["Ctrl", "Alt", "V"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onPaste", "onClipboardChange"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["pasteCount", "formatUsage"]
+      }
+    },
+    {
+      "toolId": "always-on-top",
+      "name": "Always On Top",
+      "category": "Window Management",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Pin any window to stay above all other windows",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/always-on-top",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "borderEnabled": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Display a colored border around pinned windows"
+        },
+        "borderColor": {
+          "type": "string",
+          "default": "#FF0000",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color of the border around pinned windows"
+        },
+        "borderThickness": {
+          "type": "number",
+          "default": 3,
+          "range": { "min": 1, "max": 10, "step": 1 },
+          "ui": { "control": "slider", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Width of the border in pixels"
+        },
+        "borderRoundCorners": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Match rounded window corners"
+        },
+        "playSound": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Audio feedback when pinning/unpinning"
+        },
+        "soundFile": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "file-picker", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Path to custom WAV file for toggle sound"
+        },
+        "persistState": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Restore pinned state when windows reopen",
+          "warnings": ["May not work correctly with dynamically-titled windows"]
+        },
+        "excludedApps": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "input", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Comma-separated list of executables to ignore"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "always-on-top-toggle",
+          "action": "Toggle pin for focused window",
+          "default": "Super+Ctrl+T",
+          "current": "Super+Ctrl+T",
+          "keys": ["Super", "Ctrl", "T"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onWindowPinned", "onWindowUnpinned"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["pinCount", "windowTypes"]
+      }
+    },
+    {
+      "toolId": "awake",
+      "name": "Awake",
+      "category": "System",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Keep your computer awake without changing power settings",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/awake",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "mode": {
+          "type": "enum",
+          "default": "passive",
+          "allowed": ["passive", "indefinite", "timed", "until-expiration"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "How Awake should keep the system on"
+        },
+        "timedMinutes": {
+          "type": "number",
+          "default": 30,
+          "range": { "min": 1, "max": 1440, "step": 1 },
+          "ui": { "control": "input", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Duration in minutes for timed mode"
+        },
+        "keepDisplayOn": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Prevent display from turning off"
+        },
+        "showTrayIcon": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show status icon in system tray"
+        },
+        "autoStopOnBattery": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Automatically disable when on battery power"
+        },
+        "expirationTime": {
+          "type": "string",
+          "default": "",
+          "format": "time",
+          "ui": { "control": "time-picker", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Time to automatically stop Awake"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "awake-toggle",
+          "action": "Toggle Awake on/off",
+          "default": "Super+Shift+A",
+          "current": "Super+Shift+A",
+          "keys": ["Super", "Shift", "A"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onAwakeStart", "onAwakeStop", "onTimerExpired"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["activeDuration", "modeUsage"]
+      }
+    },
+    {
+      "toolId": "color-picker",
+      "name": "Color Picker",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Pick colors from anywhere on screen with multiple format support",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/color-picker",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "defaultColorFormat": {
+          "type": "enum",
+          "default": "hex",
+          "allowed": ["hex", "rgb", "hsl", "hsv", "cmyk", "oklch"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Format copied to clipboard when picking a color"
+        },
+        "showColorName": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Display nearest named color"
+        },
+        "enableZoom": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show zoomed view around cursor"
+        },
+        "zoomLevel": {
+          "type": "number",
+          "default": 4,
+          "range": { "min": 2, "max": 8, "step": 1 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Zoom magnification level"
+        },
+        "historySize": {
+          "type": "number",
+          "default": 20,
+          "range": { "min": 5, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Number of colors to keep in history"
+        },
+        "showEditor": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Open color editor after picking"
+        },
+        "editorMode": {
+          "type": "enum",
+          "default": "wheel",
+          "allowed": ["wheel", "sliders", "both"],
+          "ui": { "control": "dropdown", "group": "Advanced", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color editor interface mode"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "color-picker-pick",
+          "action": "Pick color from screen",
+          "default": "Super+Shift+C",
+          "current": "Super+Shift+C",
+          "keys": ["Super", "Shift", "C"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "color-picker-editor",
+          "action": "Open color editor",
+          "default": "Super+Shift+E",
+          "current": "Super+Shift+E",
+          "keys": ["Super", "Shift", "E"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onColorPicked", "onColorEdited"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["colorsPicked", "formatUsage"]
+      }
+    },
+    {
+      "toolId": "command-palette",
+      "name": "Command Palette",
+      "category": "Productivity",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Quick access to all WayToys commands and settings",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/command-palette",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "maxResults": {
+          "type": "number",
+          "default": 10,
+          "range": { "min": 5, "max": 50, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Maximum number of results to show"
+        },
+        "fuzzySearch": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable fuzzy matching for searches"
+        },
+        "showIcons": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show icons next to commands"
+        },
+        "showShortcuts": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show keyboard shortcuts in results"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "command-palette-open",
+          "action": "Open Command Palette",
+          "default": "Ctrl+Shift+P",
+          "current": "Ctrl+Shift+P",
+          "keys": ["Ctrl", "Shift", "P"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onCommandExecuted"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["commandUsage", "searchPatterns"]
+      }
+    },
+    {
+      "toolId": "command-not-found",
+      "name": "Command Not Found",
+      "category": "Developer",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Suggest package installations when a command is not found in terminal",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": false,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/command-not-found",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "packageManagers": {
+          "type": "enum",
+          "default": "auto",
+          "allowed": ["auto", "apt", "dnf", "pacman", "flatpak", "snap"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Package manager to use for suggestions"
+        },
+        "showInstallCommand": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show the command to install the package"
+        },
+        "autoSearch": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Automatically search for matching packages"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onCommandNotFound", "onSuggestionShown"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["commandsMissed", "suggestionsAccepted"]
+      }
+    },
+    {
+      "toolId": "crop-and-lock",
+      "name": "Crop and Lock",
+      "category": "Window Management",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Crop a portion of a window into a floating thumbnail",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/crop-and-lock",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "borderEnabled": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show border around cropped area"
+        },
+        "borderColor": {
+          "type": "string",
+          "default": "#3584e4",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Border color for cropped windows"
+        },
+        "opacity": {
+          "type": "number",
+          "default": 100,
+          "range": { "min": 50, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Opacity of cropped window"
+        },
+        "alwaysOnTop": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Keep cropped window above others"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "crop-and-lock-select",
+          "action": "Select area to crop",
+          "default": "Super+Ctrl+Shift+T",
+          "current": "Super+Ctrl+Shift+T",
+          "keys": ["Super", "Ctrl", "Shift", "T"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onCropCreated", "onCropClosed"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["cropsCreated"]
+      }
+    },
+    {
+      "toolId": "environment-variables",
+      "name": "Environment Variables",
+      "category": "Developer",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "View and edit environment variables with a modern interface",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": false,
+        "filesystemAccess": "read",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/environment-variables",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "showSystemVars": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show system-level environment variables"
+        },
+        "showUserVars": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show user-level environment variables"
+        },
+        "confirmChanges": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Confirm before applying changes"
+        },
+        "backupOnChange": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Create backup before modifying variables"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "env-vars-open",
+          "action": "Open Environment Variables editor",
+          "default": "Super+Alt+E",
+          "current": "Super+Alt+E",
+          "keys": ["Super", "Alt", "E"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onVariableChanged", "onBackupCreated"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["variablesModified"]
+      }
+    },
+    {
+      "toolId": "fancy-zones",
+      "name": "FancyZones",
+      "category": "Window Management",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Snap windows into custom zones for advanced multi-window layouts",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/fancy-zones",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "overrideSnapHotkeys": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Override Windows snap shortcuts to use FancyZones"
+        },
+        "holdShiftToDrag": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Hold Shift while dragging to activate zones"
+        },
+        "showZonesOnDrag": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show zone overlay when dragging windows"
+        },
+        "zoneHighlightColor": {
+          "type": "string",
+          "default": "#0078d4",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color for highlighted zones"
+        },
+        "zoneBorderColor": {
+          "type": "string",
+          "default": "#ffffff",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Border color for zones"
+        },
+        "zoneOpacity": {
+          "type": "number",
+          "default": 50,
+          "range": { "min": 0, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Opacity of zone overlays"
+        },
+        "flashZonesOnQuickSwitch": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Briefly show zones when using keyboard shortcuts"
+        },
+        "moveWindowsAcrossMonitors": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Allow snapping windows across multiple monitors"
+        },
+        "layoutSwitchShortcut": {
+          "type": "hotkey",
+          "default": "Super+PgUp",
+          "ui": { "control": "hotkey", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Shortcut to cycle through layouts"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "fancyzones-editor",
+          "action": "Open layout editor",
+          "default": "Super+Shift+`",
+          "current": "Super+Shift+`",
+          "keys": ["Super", "Shift", "`"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "fancyzones-snap-left",
+          "action": "Snap to left zone",
+          "default": "Super+Left",
+          "current": "Super+Left",
+          "keys": ["Super", "←"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": ["windows-snap"],
+          "editable": true
+        },
+        {
+          "id": "fancyzones-snap-right",
+          "action": "Snap to right zone",
+          "default": "Super+Right",
+          "current": "Super+Right",
+          "keys": ["Super", "→"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": ["windows-snap"],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onWindowSnapped", "onLayoutChanged"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["snapsPerLayout", "layoutUsage"]
+      }
+    },
+    {
+      "toolId": "file-explorer-addons",
+      "name": "File Explorer Add-ons",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Enhanced preview pane and thumbnail support for File Explorer",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/file-explorer-addons",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "enableSvgPreview": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Preview Handlers", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable SVG file previews"
+        },
+        "enableMdPreview": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Preview Handlers", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable Markdown file previews"
+        },
+        "enablePdfPreview": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Preview Handlers", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable PDF file previews"
+        },
+        "enableSvgThumbnails": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Thumbnails", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable SVG thumbnail generation"
+        },
+        "enableGcodeThumbnails": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Thumbnails", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable G-code file thumbnails"
+        },
+        "enableStlThumbnails": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Thumbnails", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Enable STL 3D model thumbnails"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["previewsGenerated", "fileTypes"]
+      }
+    },
+    {
+      "toolId": "file-locksmith",
+      "name": "File Locksmith",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Identify which processes are locking a file",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": false,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/file-locksmith",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "showInContextMenu": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Add 'What's using this file?' to right-click menu"
+        },
+        "showOnlyMatchingProcesses": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Filter to show only processes using the file"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onFileAnalyzed", "onProcessKilled"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["filesAnalyzed"]
+      }
+    },
+    {
+      "toolId": "hosts-file-editor",
+      "name": "Hosts File Editor",
+      "category": "System",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Edit the system hosts file with a user-friendly interface",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": false,
+        "filesystemAccess": "write",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/hosts-file-editor",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "showSystemHosts": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show default system host entries"
+        },
+        "validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Validate entries before saving"
+        },
+        "createBackup": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Create backup before saving changes"
+        },
+        "flushDnsOnSave": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Flush DNS cache after saving"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "hosts-editor-open",
+          "action": "Open Hosts File Editor",
+          "default": "Super+Alt+H",
+          "current": "Super+Alt+H",
+          "keys": ["Super", "Alt", "H"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onHostsSaved"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["entriesModified"]
+      }
+    },
+    {
+      "toolId": "image-resizer",
+      "name": "Image Resizer",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Resize images directly from the file explorer context menu",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": false,
+        "filesystemAccess": "write",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/image-resizer",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "defaultSize": {
+          "type": "enum",
+          "default": "medium",
+          "allowed": ["small", "medium", "large", "phone", "custom"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default size preset for resizing"
+        },
+        "customWidth": {
+          "type": "number",
+          "default": 1024,
+          "range": { "min": 1, "max": 10000, "step": 1 },
+          "ui": { "control": "input", "group": "Custom Size", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Custom width in pixels"
+        },
+        "customHeight": {
+          "type": "number",
+          "default": 768,
+          "range": { "min": 1, "max": 10000, "step": 1 },
+          "ui": { "control": "input", "group": "Custom Size", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Custom height in pixels"
+        },
+        "maintainAspectRatio": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Preserve original aspect ratio"
+        },
+        "fallbackEncoder": {
+          "type": "enum",
+          "default": "png",
+          "allowed": ["png", "jpg", "webp", "gif", "bmp"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Format to use when original format is not supported"
+        },
+        "jpegQuality": {
+          "type": "number",
+          "default": 90,
+          "range": { "min": 1, "max": 100, "step": 1 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Quality level for JPEG encoding"
+        },
+        "replaceOriginal": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Replace original file instead of creating new",
+          "warnings": ["Original file will be permanently replaced"]
+        },
+        "filenameFormat": {
+          "type": "string",
+          "default": "%filename% (%size%)",
+          "ui": { "control": "input", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Template for new filename"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onImageResized"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["imagesResized", "sizePresetUsage"]
+      }
+    },
+    {
+      "toolId": "keyboard-manager",
+      "name": "Keyboard Manager",
+      "category": "Input",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Remap keys and shortcuts for custom keyboard layouts",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/keyboard-manager",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "enableKeyRemapping": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable key remapping functionality"
+        },
+        "enableShortcutRemapping": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable shortcut remapping functionality"
+        },
+        "detectKeyConflicts": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Warn when remapping conflicts with existing shortcuts"
+        },
+        "showRemapOverlay": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show overlay when recording key combinations"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "keyboard-manager-open",
+          "action": "Open Keyboard Manager",
+          "default": "Super+K",
+          "current": "Super+K",
+          "keys": ["Super", "K"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onKeyRemapped", "onShortcutRemapped"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["remapsActive", "keyUsage"]
+      }
+    },
+    {
+      "toolId": "light-switch",
+      "name": "Light Switch",
+      "category": "System",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Toggle between light and dark mode with a keyboard shortcut",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/light-switch",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "targetMode": {
+          "type": "enum",
+          "default": "toggle",
+          "allowed": ["toggle", "light", "dark", "system"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "What happens when shortcut is pressed"
+        },
+        "syncWithWayToys": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Sync WayToys theme with system mode"
+        },
+        "showNotification": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show notification when mode changes"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "light-switch-toggle",
+          "action": "Toggle light/dark mode",
+          "default": "Super+Shift+L",
+          "current": "Super+Shift+L",
+          "keys": ["Super", "Shift", "L"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onModeChanged"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["toggleCount", "preferredMode"]
+      }
+    },
+    {
+      "toolId": "mouse-utilities",
+      "name": "Mouse Utilities",
+      "category": "Input",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Enhanced mouse functionality including Find My Mouse and highlighter",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/mouse-utilities",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "enableFindMyMouse": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Find My Mouse", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable Find My Mouse feature"
+        },
+        "findMouseActivation": {
+          "type": "enum",
+          "default": "double-ctrl",
+          "allowed": ["double-ctrl", "shake", "shortcut"],
+          "ui": { "control": "dropdown", "group": "Find My Mouse", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "How to activate Find My Mouse"
+        },
+        "spotlightRadius": {
+          "type": "number",
+          "default": 100,
+          "range": { "min": 50, "max": 300, "step": 10 },
+          "ui": { "control": "slider", "group": "Find My Mouse", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Radius of the spotlight effect"
+        },
+        "overlayOpacity": {
+          "type": "number",
+          "default": 50,
+          "range": { "min": 20, "max": 90, "step": 5 },
+          "ui": { "control": "slider", "group": "Find My Mouse", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Opacity of the dimmed overlay"
+        },
+        "enableHighlighter": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Highlighter", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable mouse click highlighter"
+        },
+        "highlighterLeftColor": {
+          "type": "string",
+          "default": "#FFFF00",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Highlighter", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color for left click highlight"
+        },
+        "highlighterRightColor": {
+          "type": "string",
+          "default": "#0000FF",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Highlighter", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color for right click highlight"
+        },
+        "enableCrosshairs": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Crosshairs", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable mouse crosshairs overlay"
+        },
+        "crosshairColor": {
+          "type": "string",
+          "default": "#FF0000",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Crosshairs", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color of crosshair lines"
+        },
+        "crosshairThickness": {
+          "type": "number",
+          "default": 2,
+          "range": { "min": 1, "max": 10, "step": 1 },
+          "ui": { "control": "slider", "group": "Crosshairs", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Thickness of crosshair lines"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "find-mouse",
+          "action": "Activate Find My Mouse",
+          "default": "Ctrl+Ctrl",
+          "current": "Ctrl+Ctrl",
+          "keys": ["Ctrl", "Ctrl"],
+          "scope": "global",
+          "context": "Global (double-press)",
+          "conflictsWith": [],
+          "editable": false
+        },
+        {
+          "id": "mouse-highlighter-toggle",
+          "action": "Toggle click highlighter",
+          "default": "Super+Shift+H",
+          "current": "Super+Shift+H",
+          "keys": ["Super", "Shift", "H"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "mouse-crosshairs-toggle",
+          "action": "Toggle crosshairs",
+          "default": "Super+Alt+P",
+          "current": "Super+Alt+P",
+          "keys": ["Super", "Alt", "P"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onFeatureToggled"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["featureUsage"]
+      }
+    },
+    {
+      "toolId": "mouse-without-borders",
+      "name": "Mouse Without Borders",
+      "category": "Input",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Control multiple computers with a single mouse and keyboard",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/mouse-without-borders",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "securityKey": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "password", "group": "Connection", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Security key for device pairing"
+        },
+        "machineName": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "input", "group": "Connection", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Name of this machine on the network"
+        },
+        "wrapMouse": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Behavior", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Wrap mouse to opposite edge"
+        },
+        "shareClipboard": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Behavior", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Share clipboard between machines"
+        },
+        "transferFiles": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Behavior", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Allow file transfer between machines"
+        },
+        "blockScreensaverOnOther": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Block screensaver on inactive machines"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "mwb-switch-left",
+          "action": "Switch to left machine",
+          "default": "Ctrl+Alt+Left",
+          "current": "Ctrl+Alt+Left",
+          "keys": ["Ctrl", "Alt", "←"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "mwb-switch-right",
+          "action": "Switch to right machine",
+          "default": "Ctrl+Alt+Right",
+          "current": "Ctrl+Alt+Right",
+          "keys": ["Ctrl", "Alt", "→"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "mwb-lock-all",
+          "action": "Lock all machines",
+          "default": "Ctrl+Alt+L",
+          "current": "Ctrl+Alt+L",
+          "keys": ["Ctrl", "Alt", "L"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onMachineConnected", "onMachineDisconnected"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["machinesConnected", "switchCount"]
+      }
+    },
+    {
+      "toolId": "new-plus",
+      "name": "New+",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Create files from templates using the New menu in File Explorer",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": false,
+        "filesystemAccess": "write",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/new-plus",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "templateFolder": {
+          "type": "string",
+          "default": "%USERPROFILE%/Templates",
+          "ui": { "control": "folder-picker", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Folder containing template files"
+        },
+        "showInNewMenu": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Add templates to Windows New menu"
+        },
+        "openAfterCreate": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Open file in default application after creating"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onFileCreated"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["templatesUsed", "fileTypes"]
+      }
+    },
+    {
+      "toolId": "peek",
+      "name": "Peek",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Quick preview files with Spacebar without opening them",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/peek",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "activationShortcut": {
+          "type": "hotkey",
+          "default": "Ctrl+Space",
+          "ui": { "control": "hotkey", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Shortcut to activate Peek"
+        },
+        "closeOnFocusLost": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Close preview when clicking outside"
+        },
+        "previewWindow": {
+          "type": "enum",
+          "default": "center",
+          "allowed": ["center", "cursor", "monitor-center"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Where to position the preview window"
+        },
+        "defaultWidth": {
+          "type": "number",
+          "default": 900,
+          "range": { "min": 400, "max": 1920, "step": 50 },
+          "ui": { "control": "slider", "group": "Size", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default preview window width"
+        },
+        "defaultHeight": {
+          "type": "number",
+          "default": 700,
+          "range": { "min": 300, "max": 1080, "step": 50 },
+          "ui": { "control": "slider", "group": "Size", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default preview window height"
+        },
+        "supportedFileTypes": {
+          "type": "string",
+          "default": "md,txt,json,xml,svg,png,jpg,gif,mp4,mp3,pdf",
+          "ui": { "control": "input", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Comma-separated list of supported extensions"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "peek-preview",
+          "action": "Preview selected file",
+          "default": "Ctrl+Space",
+          "current": "Ctrl+Space",
+          "keys": ["Ctrl", "Space"],
+          "scope": "focused",
+          "context": "In File Explorer",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onPreviewOpened", "onPreviewClosed"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["previewCount", "fileTypes"]
+      }
+    },
+    {
+      "toolId": "power-rename",
+      "name": "PowerRename",
+      "category": "Files",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Batch rename files with regex support and live preview",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": false,
+        "filesystemAccess": "write",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/power-rename",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "enableRegex": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable regular expression support"
+        },
+        "caseSensitive": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Case-sensitive matching"
+        },
+        "matchAllOccurrences": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Replace all occurrences in filename"
+        },
+        "excludeFolders": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Scope", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Exclude folders from renaming"
+        },
+        "excludeFiles": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Scope", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Exclude files from renaming"
+        },
+        "excludeSubfolders": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Scope", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Exclude items in subfolders"
+        },
+        "enumerateItems": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Add enumeration to renamed items"
+        },
+        "showIconInContextMenu": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Show PowerRename icon in context menu"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onRenameCompleted"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["filesRenamed", "regexUsage"]
+      }
+    },
+    {
+      "toolId": "powertoys-run",
+      "name": "PowerToys Run",
+      "category": "Productivity",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Quick launcher for apps, files, system commands, and plugins",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/powertoys-run",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "searchWindowPreferredMonitor": {
+          "type": "enum",
+          "default": "primary",
+          "allowed": ["primary", "cursor", "focus"],
+          "ui": { "control": "dropdown", "group": "Position", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Which monitor to show the launcher on"
+        },
+        "maxResults": {
+          "type": "number",
+          "default": 8,
+          "range": { "min": 1, "max": 20, "step": 1 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Maximum number of results to display"
+        },
+        "clearInputOnLaunch": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Clear the search box after launching an item"
+        },
+        "inputDelayFast": {
+          "type": "number",
+          "default": 30,
+          "range": { "min": 0, "max": 500, "step": 10 },
+          "ui": { "control": "slider", "group": "Performance", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Input delay for fast plugins (ms)"
+        },
+        "inputDelaySlow": {
+          "type": "number",
+          "default": 300,
+          "range": { "min": 100, "max": 1000, "step": 50 },
+          "ui": { "control": "slider", "group": "Performance", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Input delay for slow plugins (ms)"
+        },
+        "searchQueryTuningEnabled": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Performance", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable search query optimization"
+        },
+        "searchClickedItemWeight": {
+          "type": "number",
+          "default": 5,
+          "range": { "min": 0, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "Performance", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Weight for recently launched items"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "powertoys-run-open",
+          "action": "Open PowerToys Run",
+          "default": "Alt+Space",
+          "current": "Alt+Space",
+          "keys": ["Alt", "Space"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onResultSelected", "onSearchPerformed"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["searchCount", "pluginUsage"]
+      }
+    },
+    {
+      "toolId": "quick-accent",
+      "name": "Quick Accent",
+      "category": "Input",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Type accented characters by holding a key",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/quick-accent",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "activationKey": {
+          "type": "enum",
+          "default": "space",
+          "allowed": ["space", "left", "right", "left-right"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Key to press to show accent options"
+        },
+        "toolbarPosition": {
+          "type": "enum",
+          "default": "top",
+          "allowed": ["top", "bottom", "left", "right", "caret"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Position of the accent selector"
+        },
+        "inputDelay": {
+          "type": "number",
+          "default": 200,
+          "range": { "min": 50, "max": 500, "step": 25 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Delay before showing accents (ms)"
+        },
+        "selectedLanguages": {
+          "type": "string",
+          "default": "all",
+          "ui": { "control": "multi-select", "group": "Languages", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Languages to include accented characters from"
+        },
+        "excludeApps": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "input", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Comma-separated list of apps to exclude"
+        },
+        "startSelectionFromRight": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Start selection from right side of list"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onAccentInserted"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["accentsUsed", "languageUsage"]
+      }
+    },
+    {
+      "toolId": "registry-preview",
+      "name": "Registry Preview",
+      "category": "Developer",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Preview and edit registry files before importing",
+      "permissions": {
+        "requiresAdmin": true,
+        "backgroundProcess": false,
+        "filesystemAccess": "read",
+        "registryAccess": "write"
+      },
+      "api": {
+        "endpoint": "/tools/registry-preview",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "defaultApp": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": false, "requiresRestart": true },
+          "description": "Set as default app for .reg files"
+        },
+        "showPreviewBeforeImport": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Always show preview before importing"
+        },
+        "syntaxHighlighting": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Enable syntax highlighting"
+        },
+        "createBackup": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Create backup before importing"
+        }
+      },
+      "shortcuts": [],
+      "events": ["onEnable", "onDisable", "onSettingsChanged", "onError", "onRegistryImported", "onBackupCreated"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["filesPreviewved", "entriesImported"]
+      }
+    },
+    {
+      "toolId": "screen-ruler",
+      "name": "Screen Ruler",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Measure distances and dimensions on screen in pixels",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/screen-ruler",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "defaultMode": {
+          "type": "enum",
+          "default": "bounds",
+          "allowed": ["bounds", "spacing", "horizontal", "vertical", "crosshair"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default measurement mode"
+        },
+        "continuousCaptureMode": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Keep measuring after each capture"
+        },
+        "drawFeetOnCross": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Display", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Draw feet on crosshairs"
+        },
+        "lineColor": {
+          "type": "string",
+          "default": "#FF0000",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Display", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color of measurement lines"
+        },
+        "lineThickness": {
+          "type": "number",
+          "default": 1,
+          "range": { "min": 1, "max": 5, "step": 1 },
+          "ui": { "control": "slider", "group": "Display", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Thickness of measurement lines"
+        },
+        "perColorChannelEdgeDetection": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Use per-channel color detection for edges"
+        },
+        "pixelTolerance": {
+          "type": "number",
+          "default": 30,
+          "range": { "min": 0, "max": 255, "step": 5 },
+          "ui": { "control": "slider", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color tolerance for edge detection"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "screen-ruler-measure",
+          "action": "Activate Screen Ruler",
+          "default": "Super+Shift+M",
+          "current": "Super+Shift+M",
+          "keys": ["Super", "Shift", "M"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onMeasurement"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["measurementCount", "modeUsage"]
+      }
+    },
+    {
+      "toolId": "shortcut-guide",
+      "name": "Shortcut Guide",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Display available Windows shortcuts when holding Win key",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/shortcut-guide",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "overlayOpacity": {
+          "type": "number",
+          "default": 90,
+          "range": { "min": 20, "max": 100, "step": 5 },
+          "ui": { "control": "slider", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Opacity of the overlay background"
+        },
+        "pressTime": {
+          "type": "number",
+          "default": 900,
+          "range": { "min": 200, "max": 3000, "step": 100 },
+          "ui": { "control": "slider", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "How long to hold Win key before showing (ms)"
+        },
+        "useLegacyPressWinKeyBehavior": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Use long press instead of Win+?"
+        },
+        "theme": {
+          "type": "enum",
+          "default": "system",
+          "allowed": ["system", "dark", "light"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Overlay color theme"
+        },
+        "disabledApps": {
+          "type": "string",
+          "default": "",
+          "ui": { "control": "input", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Comma-separated list of apps to exclude"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "shortcut-guide-show",
+          "action": "Show Shortcut Guide",
+          "default": "Super+?",
+          "current": "Super+?",
+          "keys": ["Super", "?"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onGuideShown", "onGuideClosed"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["showCount", "shortcutsUsed"]
+      }
+    },
+    {
+      "toolId": "text-extractor",
+      "name": "Text Extractor",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Extract text from anywhere on screen using OCR",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/text-extractor",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "preferredLanguage": {
+          "type": "enum",
+          "default": "en-US",
+          "allowed": ["en-US", "en-GB", "de-DE", "fr-FR", "es-ES", "it-IT", "pt-BR", "ja-JP", "zh-CN", "ko-KR"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Primary language for OCR recognition"
+        },
+        "copyToClipboard": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Automatically copy extracted text"
+        },
+        "showNotification": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show notification after extraction"
+        },
+        "overlayColor": {
+          "type": "string",
+          "default": "#0078d4",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Display", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Color of selection overlay"
+        },
+        "preserveLineBreaks": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Keep line breaks in extracted text"
+        },
+        "useTableMode": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Attempt to recognize tabular data"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "text-extractor-capture",
+          "action": "Capture text from screen",
+          "default": "Super+Shift+T",
+          "current": "Super+Shift+T",
+          "keys": ["Super", "Shift", "T"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onTextExtracted"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["extractionCount", "languageUsage"]
+      }
+    },
+    {
+      "toolId": "workspaces",
+      "name": "Workspaces",
+      "category": "Productivity",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Save and restore window layouts and application states",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "read",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/workspaces",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "restoreApps": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Restore applications when loading workspace"
+        },
+        "restorePositions": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Restore window positions"
+        },
+        "restoreSizes": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Restore window sizes"
+        },
+        "closeOtherWindows": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Close non-workspace windows when loading"
+        },
+        "autoSaveInterval": {
+          "type": "number",
+          "default": 0,
+          "range": { "min": 0, "max": 60, "step": 5 },
+          "ui": { "control": "slider", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Auto-save interval in minutes (0 = disabled)"
+        },
+        "workspacesFolder": {
+          "type": "string",
+          "default": "%APPDATA%/WayToys/Workspaces",
+          "ui": { "control": "folder-picker", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Folder to store workspace files"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "workspaces-editor",
+          "action": "Open Workspaces editor",
+          "default": "Super+Ctrl+W",
+          "current": "Super+Ctrl+W",
+          "keys": ["Super", "Ctrl", "W"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "workspaces-save",
+          "action": "Quick save current workspace",
+          "default": "Super+Ctrl+S",
+          "current": "Super+Ctrl+S",
+          "keys": ["Super", "Ctrl", "S"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onWorkspaceSaved", "onWorkspaceLoaded"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["workspaceCount", "loadCount"]
+      }
+    },
+    {
+      "toolId": "zoomit",
+      "name": "ZoomIt",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": false,
+        "running": false,
+        "error": null
+      },
+      "description": "Screen zoom and annotation tool for presentations",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/zoomit",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "zoomLevel": {
+          "type": "number",
+          "default": 2,
+          "range": { "min": 1.5, "max": 4, "step": 0.25 },
+          "ui": { "control": "slider", "group": "Zoom", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default zoom magnification"
+        },
+        "zoomIncrement": {
+          "type": "number",
+          "default": 0.5,
+          "range": { "min": 0.1, "max": 1, "step": 0.1 },
+          "ui": { "control": "slider", "group": "Zoom", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Amount to zoom with scroll wheel"
+        },
+        "showCursor": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Zoom", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show cursor when zoomed"
+        },
+        "animateZoom": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Zoom", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Animate zoom transitions"
+        },
+        "drawColor": {
+          "type": "string",
+          "default": "#FF0000",
+          "format": "hex-color",
+          "ui": { "control": "color-picker", "group": "Draw", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default drawing color"
+        },
+        "penWidth": {
+          "type": "number",
+          "default": 3,
+          "range": { "min": 1, "max": 20, "step": 1 },
+          "ui": { "control": "slider", "group": "Draw", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Drawing pen width"
+        },
+        "breakTimerDuration": {
+          "type": "number",
+          "default": 10,
+          "range": { "min": 1, "max": 60, "step": 1 },
+          "ui": { "control": "input", "group": "Timer", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Default break timer duration (minutes)"
+        },
+        "timerAlertSound": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "Timer", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Play sound when timer expires"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "zoomit-zoom",
+          "action": "Toggle zoom mode",
+          "default": "Ctrl+1",
+          "current": "Ctrl+1",
+          "keys": ["Ctrl", "1"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "zoomit-draw",
+          "action": "Toggle draw mode",
+          "default": "Ctrl+2",
+          "current": "Ctrl+2",
+          "keys": ["Ctrl", "2"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "zoomit-break",
+          "action": "Start break timer",
+          "default": "Ctrl+3",
+          "current": "Ctrl+3",
+          "keys": ["Ctrl", "3"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "zoomit-record",
+          "action": "Toggle screen recording",
+          "default": "Ctrl+5",
+          "current": "Ctrl+5",
+          "keys": ["Ctrl", "5"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onZoomStart", "onZoomEnd", "onDrawStart", "onDrawEnd", "onTimerStart", "onTimerEnd"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["zoomDuration", "annotationsCreated"]
+      }
+    },
+    {
+      "toolId": "video-mute",
+      "name": "Video Conference Mute",
+      "category": "Utilities",
+      "status": {
+        "enabledByDefault": true,
+        "running": false,
+        "error": null
+      },
+      "description": "Global mute/unmute for microphone and camera in video calls",
+      "permissions": {
+        "requiresAdmin": false,
+        "backgroundProcess": true,
+        "filesystemAccess": "none",
+        "registryAccess": "none"
+      },
+      "api": {
+        "endpoint": "/tools/video-mute",
+        "method": "GET",
+        "exportOnRequest": true
+      },
+      "settingsSchema": {
+        "showToolbar": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Show floating toolbar with mute status"
+        },
+        "toolbarPosition": {
+          "type": "enum",
+          "default": "top-right",
+          "allowed": ["top-left", "top-right", "bottom-left", "bottom-right", "top-center", "bottom-center"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": true },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Position of the floating toolbar"
+        },
+        "toolbarMonitor": {
+          "type": "enum",
+          "default": "primary",
+          "allowed": ["primary", "all", "cursor"],
+          "ui": { "control": "dropdown", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Which monitor to show toolbar on"
+        },
+        "hideWhenUnmuted": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Hide toolbar when unmuted"
+        },
+        "playSound": {
+          "type": "boolean",
+          "default": true,
+          "ui": { "control": "toggle", "group": "General", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Play sound when muting/unmuting"
+        },
+        "muteOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Start with microphone muted"
+        },
+        "pushToTalk": {
+          "type": "boolean",
+          "default": false,
+          "ui": { "control": "toggle", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Use push-to-talk mode"
+        },
+        "pushToTalkKey": {
+          "type": "hotkey",
+          "default": "Ctrl+Space",
+          "ui": { "control": "hotkey", "group": "Advanced", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Key to hold for push-to-talk"
+        },
+        "selectedMicrophone": {
+          "type": "string",
+          "default": "default",
+          "ui": { "control": "dropdown", "group": "Devices", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Microphone to control"
+        },
+        "selectedCamera": {
+          "type": "string",
+          "default": "default",
+          "ui": { "control": "dropdown", "group": "Devices", "livePreview": false },
+          "effects": { "runtime": true, "requiresRestart": false },
+          "description": "Camera to control"
+        }
+      },
+      "shortcuts": [
+        {
+          "id": "video-mute-mic",
+          "action": "Toggle microphone mute",
+          "default": "Super+Shift+A",
+          "current": "Super+Shift+A",
+          "keys": ["Super", "Shift", "A"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "video-mute-camera",
+          "action": "Toggle camera on/off",
+          "default": "Super+Shift+O",
+          "current": "Super+Shift+O",
+          "keys": ["Super", "Shift", "O"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        },
+        {
+          "id": "video-mute-both",
+          "action": "Toggle both mic and camera",
+          "default": "Super+Shift+Q",
+          "current": "Super+Shift+Q",
+          "keys": ["Super", "Shift", "Q"],
+          "scope": "global",
+          "context": "Global",
+          "conflictsWith": [],
+          "editable": true
+        }
+      ],
+      "events": ["onEnable", "onDisable", "onShortcutTriggered", "onSettingsChanged", "onError", "onMicMuted", "onMicUnmuted", "onCameraOff", "onCameraOn"],
+      "telemetry": {
+        "enabled": false,
+        "dataCollected": ["muteCount", "sessionDuration"]
+      }
+    }
+  ]
+}
