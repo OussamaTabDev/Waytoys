@@ -1,73 +1,291 @@
-# Welcome to your Lovable project
+# WayTools
 
-## Project info
+A modern Linux productivity toolkit built for **Wayland-only environments**, inspired by Microsoft PowerToys — but designed natively for Linux.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+WayTools provides advanced desktop utilities like color picking, window tools, quick launchers, and workflow enhancements — all in a lightweight, native-feeling experience.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Vision
 
-**Use Lovable**
+WayTools exists to bring advanced desktop utilities to Linux users running Wayland compositors (GNOME, KDE Plasma, Hyprland, Sway, etc.) without relying on X11.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+The goal is:
 
-Changes made via Lovable will be committed automatically to this repo.
+* Native Wayland-first architecture
+* Modular feature system
+* Modern UI (React + Vite)
+* High-performance backend (Rust)
+* Clean IPC via JSON messaging
+* Fully customizable appearance engine
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Tech Stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Backend
 
-Follow these steps:
+* Rust
+* Wayland protocols
+* Global shortcut handling
+* Clipboard & screen capture integration
+* JSON IPC bridge
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Frontend
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+* React + Vite
+* TailwindCSS
+* Component-based UI system
+* Live theme engine
+* Floating utility windows
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Architecture Model
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```
+Wayland compositor
+        ↓
+Global shortcuts
+        ↓
+Rust Core (daemon)
+        ↓ JSON IPC
+Frontend Windows (React)
+```
+
+Each tool runs as an independent module but shares a common core.
+
+---
+
+## Features (Planned & In Progress)
+
+### Core System
+
+* Global shortcut manager
+* Modular feature loader
+* Tray integration
+* Config system (JSON-based)
+* Theme engine
+* Wayland-safe window handling
+
+---
+
+### Color Picker (First Feature)
+
+A designer-focused floating window tool that:
+
+* Picks color from screen
+* Displays:
+
+  * HEX
+  * RGB
+  * HSL
+  * CMYK
+* Shows:
+
+  * Luminance
+  * WCAG AA / AAA compliance
+  * Contrast ratios (white / black)
+* Allows:
+
+  * Copy format instantly
+  * Pin color
+  * Recent colors
+* Opens near cursor
+* Always on top
+* Closes with Escape or outside click
+
+Backend handles:
+
+* Screen pixel capture
+* Cursor location
+* Window spawning
+* Clipboard write
+* Recent color persistence
+
+Frontend handles:
+
+* Color conversion
+* UI rendering
+* Accessibility indicators
+* Interactions
+
+---
+
+### Appearance Engine
+
+Full UI customization system:
+
+* Desktop presets:
+
+  * GNOME
+  * KDE Plasma
+  * Linux Mint
+  * Custom
+* Accent color control
+* Corner radius (Sharp → Pill)
+* Density & spacing
+* Typography control
+* Light / Dark / System mode
+* Animation speed
+* Blur & transparency
+* Export / import themes (JSON)
+
+Users can recreate any desktop aesthetic.
+
+---
+
+## Project Structure
+
+```
+waytools/
+│
+├── backend/
+│   ├── core/
+│   ├── features/
+│   │   ├── color_picker/
+│   │   ├── ...
+│   └── ipc/
+│
+├── frontend/
+│   ├── windows/
+│   │   ├── color-picker/
+│   │   └── ...
+│   ├── components/
+│   ├── theme/
+│   └── ipc/
+│
+└── shared/
+    └── types/
+```
+
+---
+
+## IPC Contract
+
+Communication happens via structured JSON messages.
+
+### Backend → Frontend
+
+```json
+{
+  "type": "show",
+  "payload": {
+    "color": "#2dd4bf",
+    "position": { "x": 842, "y": 312 }
+  }
+}
+```
+
+### Frontend → Backend
+
+```json
+{
+  "cmd": "copy",
+  "format": "hex"
+}
+```
+
+Each feature defines its own command schema.
+
+---
+
+## Design Principles
+
+* Wayland-first (no X11 fallback)
+* Lightweight
+* Modular
+* No Electron-like bloat
+* No unnecessary background resource usage
+* Fully keyboard accessible
+* Clean, modern UI
+* System-aware theming
+
+---
+
+## Development Setup
+
+### Requirements
+
+* Rust (latest stable)
+* Node.js (18+)
+* Wayland session
+* Supported compositor (GNOME, KDE, Sway, Hyprland)
+
+### Run Backend
+
+```
+cd backend
+cargo run
+```
+
+### Run Frontend
+
+```
+cd frontend
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Roadmap
 
-**Use GitHub Codespaces**
+### Phase 1
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+* Core daemon
+* Color picker
+* Theme engine
+* Tray integration
 
-## What technologies are used for this project?
+### Phase 2
 
-This project is built with:
+* Window snapping tools
+* Quick launcher
+* Shortcut manager
+* Always-on-top toggler
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Phase 3
 
-## How can I deploy this project?
+* Plugin system
+* Community modules
+* Advanced compositor integrations
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
+## Why Wayland-Only?
 
-Yes, you can!
+Supporting both X11 and Wayland introduces complexity and compromises.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+WayTools focuses on:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+* Modern protocol support
+* Secure screen capture
+* Better performance
+* Future-proof architecture
+
+---
+
+## License
+
+MIT (or choose your license)
+
+---
+
+## Contributing
+
+Contributions are welcome.
+Feature modules should follow:
+
+* Clear IPC schema
+* Separate UI window
+* Independent backend module
+* No shared mutable state
+
+---
+
+## Long-Term Goal
+
+WayTools aims to become:
+
+> The definitive productivity toolkit for Wayland desktops.
+
+Modern. Modular. Native.
